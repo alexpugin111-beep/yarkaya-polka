@@ -27,7 +27,7 @@
     h1, h2, h3, p { margin: 0; }
     h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
     .wrap { width: min(calc(100% - clamp(32px, 9vw, 144px)), var(--width)); margin-inline: auto; }
-    .header { border-bottom: 1px solid var(--line); }
+    .header { position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 1px solid var(--line); }
     .top { display: flex; align-items: center; justify-content: space-between; min-height: 76px; gap: 20px; }
     .brand { display: inline-flex; gap: 10px; align-items: center; font: 36px/1 var(--serif); text-decoration: none; letter-spacing: -.05em; }
     .brand-icon { width: 26px; height: 26px; border: 1px solid currentColor; border-radius: 50%; display: grid; place-items: center; font: 17px/1 Georgia, serif; }
@@ -45,7 +45,7 @@
     .hero-photo { width: 100%; height: clamp(390px, 42vw, 560px); object-fit: cover; object-position: 52% center; border-radius: 6px; background: #acac89; }
     .primary { display: inline-flex; align-items: center; justify-content: center; gap: 20px; min-height: 50px; padding: 12px 22px; border: 1px solid var(--green); border-radius: 4px; background: var(--green); color: white; font-weight: 600; text-decoration: none; }
     .primary:hover { background: #173b2a; }
-    .shop { background: #eeefe5; border-top: 1px solid var(--line); padding-block: clamp(40px, 6vw, 85px) 30px; }
+    .shop { scroll-margin-top: 77px; background: #eeefe5; border-top: 1px solid var(--line); padding-block: clamp(40px, 6vw, 85px) 30px; }
     .shop h2 { font-size: clamp(40px, 5vw, 68px); letter-spacing: -.05em; line-height: 1.05; margin-bottom: 28px; }
     .products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 28px); }
     .card { background: var(--paper); overflow: hidden; border: 1px solid var(--line); border-radius: 6px; }
@@ -100,6 +100,7 @@
     @media (max-width: 650px) {
       .products { grid-template-columns: 1fr; gap: 16px; }
       .top { min-height: 64px; gap: 8px; }
+      .shop { scroll-margin-top: 65px; }
       .brand { font-size: 29px; gap: 6px; }
       .brand-icon { width: 22px; height: 22px; font-size: 14px; }
       .navigation { gap: 12px; }
